@@ -1,1 +1,17 @@
 @import "tailwindcss";
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "DM Sans", sans-serif;
+  background-color: #FAFAF7;
+  color: #2C2C2C;
+  margin: 0;
+  font-size: 18px;
+}
+
+h1, h2, h3 {
+  font-family: "Instrument Serif", serif;
+}

@@ -1,121 +1,90 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
-import heroImg from './assets/hero.png'
-import './App.css'
+import { useState } from "react";
+import { UploadStep } from "./pages/UploadStep";
+import { VibeStep } from "./pages/VibeStep";
+import { ResultsStep } from "./pages/ResultsStep";
 
-function App() {
-  const [count, setCount] = useState(0)
+export default function App() {
+  const [step, setStep] = useState(1);
+  const [imageUrl, setImageUrl] = useState(null);
+  const [pieceName, setPieceName] = useState("");
+  const [selectedTags, setSelectedTags] = useState([]);
+  const [vibeText, setVibeText] = useState("");
+
+  function handleUploadContinue({ imageUrl: url, pieceName: name }) {
+    setImageUrl(url);
+    setPieceName(name);
+    setStep(2);
+  }
+
+  function handleGenerate({ selectedTags: tags, vibeText: text }) {
+    setSelectedTags(tags);
+    setVibeText(text);
+    setStep(3);
+  }
+
+  function handleStartOver() {
+    setStep(1);
+    setImageUrl(null);
+    setPieceName("");
+    setSelectedTags([]);
+    setVibeText("");
+  }
 
   return (
-    <>
-      <section id="center">
-        <div className="hero">
-          <img src={heroImg} className="base" width="170" height="179" alt="" />
-          <img src={reactLogo} className="framework" alt="React logo" />
-          <img src={viteLogo} className="vite" alt="Vite logo" />
-        </div>
-        <div>
-          <h1>Get started</h1>
-          <p>
-            Edit <code>src/App.jsx</code> and save to test <code>HMR</code>
-          </p>
-        </div>
-        <button
-          className="counter"
-          onClick={() => setCount((count) => count + 1)}
-        >
-          Count is {count}
-        </button>
-      </section>
+    <div className="min-h-screen" style={{ backgroundColor: "#FAFAF7" }}>
+      {/* Header */}
+      <header className="sticky top-0 z-10 border-b border-stone-100 bg-[#FAFAF7]/90 backdrop-blur-sm">
+        <div className="max-w-4xl mx-auto px-8 py-4 flex items-center justify-between">
+          <button
+            onClick={handleStartOver}
+            className="font-semibold text-lg tracking-tight text-stone-800 hover:text-[#C67B4F] transition-colors"
+            style={{ fontFamily: "'Instrument Serif', serif" }}
+          >
+            vibe furnish
+          </button>
 
-      <div className="ticks"></div>
+          <div className="flex items-center gap-4">
+            {/* Step indicator */}
+            <div className="hidden sm:flex items-center gap-1.5">
+              {[1, 2, 3].map((s) => (
+                <div
+                  key={s}
+                  className="w-2 h-2 rounded-full transition-all"
+                  style={{
+                    backgroundColor: s === step ? "#C67B4F" : s < step ? "#D4A88A" : "#E0D8D0",
+                    transform: s === step ? "scale(1.25)" : "scale(1)",
+                  }}
+                />
+              ))}
+            </div>
 
-      <section id="next-steps">
-        <div id="docs">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#documentation-icon"></use>
-          </svg>
-          <h2>Documentation</h2>
-          <p>Your questions, answered</p>
-          <ul>
-            <li>
-              <a href="https://vite.dev/" target="_blank">
-                <img className="logo" src={viteLogo} alt="" />
-                Explore Vite
-              </a>
-            </li>
-            <li>
-              <a href="https://react.dev/" target="_blank">
-                <img className="button-icon" src={reactLogo} alt="" />
-                Learn more
-              </a>
-            </li>
-          </ul>
+            {step > 1 && (
+              <button
+                onClick={handleStartOver}
+                className="text-xs font-medium px-3 py-1.5 rounded-full border border-stone-200 text-stone-500 hover:border-[#C67B4F] hover:text-[#C67B4F] transition-colors"
+              >
+                Start over
+              </button>
+            )}
+          </div>
         </div>
-        <div id="social">
-          <svg className="icon" role="presentation" aria-hidden="true">
-            <use href="/icons.svg#social-icon"></use>
-          </svg>
-          <h2>Connect with us</h2>
-          <p>Join the Vite community</p>
-          <ul>
-            <li>
-              <a href="https://github.com/vitejs/vite" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#github-icon"></use>
-                </svg>
-                GitHub
-              </a>
-            </li>
-            <li>
-              <a href="https://chat.vite.dev/" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#discord-icon"></use>
-                </svg>
-                Discord
-              </a>
-            </li>
-            <li>
-              <a href="https://x.com/vite_js" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#x-icon"></use>
-                </svg>
-                X.com
-              </a>
-            </li>
-            <li>
-              <a href="https://bsky.app/profile/vite.dev" target="_blank">
-                <svg
-                  className="button-icon"
-                  role="presentation"
-                  aria-hidden="true"
-                >
-                  <use href="/icons.svg#bluesky-icon"></use>
-                </svg>
-                Bluesky
-              </a>
-            </li>
-          </ul>
-        </div>
-      </section>
+      </header>
 
-      <div className="ticks"></div>
-      <section id="spacer"></section>
-    </>
-  )
+      {/* Main content */}
+      <main className="px-8 py-14">
+        {step === 1 && <UploadStep onContinue={handleUploadContinue} />}
+        {step === 2 && (
+          <VibeStep pieceName={pieceName} onGenerate={handleGenerate} />
+        )}
+        {step === 3 && (
+          <ResultsStep
+            imageUrl={imageUrl}
+            pieceName={pieceName}
+            selectedTags={selectedTags}
+            vibeText={vibeText}
+          />
+        )}
+      </main>
+    </div>
+  );
 }
-
-export default App
