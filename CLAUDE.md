@@ -55,3 +55,17 @@ recommendations.
   (will be AI-generated room vignettes in production)
 - Product matching scores by style tag overlap, not by color extraction yet
 - Never hardcode product data in components — always import from catalog
+
+## Agent skills
+
+### Issue tracker
+
+Issues live in GitHub Issues (`yanayuan0/vibe-furnish`). See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default label vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`). See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context layout — one `CONTEXT.md` at the repo root plus `docs/adr/`. See `docs/agents/domain.md`.

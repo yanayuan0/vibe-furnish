@@ -7,7 +7,10 @@ import { getRecommendations } from "../utils/recommendations";
 
 export function ResultsStep({ imageUrl, pieceName, selectedTags, vibeText }) {
   const palette = useMemo(() => getPaletteForTags(selectedTags), [selectedTags]);
-  const products = useMemo(() => getRecommendations(selectedTags), [selectedTags]);
+  const products = useMemo(
+    () => getRecommendations(selectedTags, { vibeText, palette }),
+    [selectedTags, vibeText, palette]
+  );
 
   const vibeName = selectedTags.length
     ? selectedTags.slice(0, 2).join(" × ")
